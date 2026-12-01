@@ -1,6 +1,6 @@
 # MK37 Kids — piano game for a 4-year-old, iPad
 
-What it is: a web app (PWA) that teaches Roy's 4-year-old daughter to play her real Medeli MK37 organ
+What it is: a web app (PWA) that teaches the 4-year-old child of a friend of Roy (Roy built it for her; she is the user) to play the real Medeli MK37 organ
 (37 mini keys, colour stickers on the white keys). The whole iPad screen looks like the MK37 panel; the game runs in a
 "magic window" in the middle; 37 mini keys at the bottom. Personal use only — no App Store.
 
