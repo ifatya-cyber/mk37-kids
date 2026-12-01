@@ -65,3 +65,7 @@ What it is: a web app (PWA) that teaches Roy's 4-year-old daughter to play her r
 - Next: user installs on the Android tablet (Chrome → Install app; cable or mic), runs the live hearing test in the parent area and reports
   what "תו אחרון שנשמע" shows → tune mic detection (`input.js`: gate, clarity 0.8, 2 stable frames) if needed.
 - Ideas not started: voice cloning via ElevenLabs (needs user's account), native app build with Xcode for MIDI over cable.
+
+## Working with Roy
+- Reply in Hebrew, every line starting with a Hebrew word. Code comments in English. Mobile-first UI.
+- After meaningful work, update this file (`AGENTS.md` is a link to `CLAUDE.md`).
