@@ -6,5 +6,9 @@ self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) =
 // Network first (so updates arrive), cache fallback (so it works offline).
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
+  e.respondWith(fetch(e.request).then((r) => {
+    // A 404 (e.g. the site moved) must not replace or hide the cached copy
+    if (!r.ok) return caches.match(e.request).then((hit) => hit || r);
+    const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r;
+  }).catch(() => caches.match(e.request)));
 });
