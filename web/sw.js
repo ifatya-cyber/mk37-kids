@@ -8,7 +8,8 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(fetch(e.request).then((r) => {
     // A 404 (e.g. the site moved) must not replace or hide the cached copy
-    if (!r.ok) return caches.match(e.request).then((hit) => hit || r);
+    // Opaque cross-origin responses (Google Fonts) report ok=false but are fine to cache
+    if (!r.ok && r.type !== 'opaque') return caches.match(e.request).then((hit) => hit || r);
     const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r;
   }).catch(() => caches.match(e.request)));
 });
