@@ -77,5 +77,22 @@
   };
   V.deleteRec = async function (key) { delete V.recBuffers[key]; try { await idb('readwrite', (s) => s.delete(key)); } catch (e) {} };
 
+  // ----- Backup of recordings (data is tied to the site address) -----
+  V.exportRecs = async function () {
+    const out = {};
+    const keys = await idb('readonly', (s) => s.getAllKeys());
+    for (const k of keys || []) {
+      const blob = await idb('readonly', (s) => s.get(k));
+      out[k] = await new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => rej(f.error); f.readAsDataURL(blob); });
+    }
+    return out;
+  };
+  V.importRecs = async function (recs) {
+    for (const [k, url] of Object.entries(recs || {})) {
+      const blob = await (await fetch(url)).blob();
+      await idb('readwrite', (s) => s.put(blob, k));
+    }
+  };
+
   window.Voice = V;
 })();

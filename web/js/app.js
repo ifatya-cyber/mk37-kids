@@ -724,6 +724,31 @@
     S.levelStars = {}; S.songStars = {}; S.stickers = []; S.lastGift = ''; save(); AU.sfx('pop');
   });
 
+  // ----- Backup file: progress + parent recordings -----
+  $('#p-export').addEventListener('click', async () => {
+    try {
+      const data = { app: 'mk37kids', state: S, recs: await V.exportRecs() };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+      a.download = 'mk37-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    } catch (e) { alert('שמירת הגיבוי נכשלה'); }
+  });
+  $('#p-import').addEventListener('click', () => $('#p-file').click());
+  $('#p-file').addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data.app !== 'mk37kids' || !data.state || !data.state.settings) throw new Error('bad file');
+      if (!confirm('לטעון את הגיבוי? הכוכבים והמדבקות שיש כאן עכשיו יוחלפו.')) return;
+      await V.importRecs(data.recs);
+      localStorage.setItem(KEY, JSON.stringify(data.state));
+      location.reload();
+    } catch (err) { alert('הקובץ לא תקין'); }
+  });
+
   // ================= Confetti =================
   const Confetti = (() => {
     const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], running = false;

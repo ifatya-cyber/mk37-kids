@@ -1,20 +1,22 @@
 # MK37 Kids — piano game for a 4-year-old, iPad
 
-What it is: a web app (PWA) that teaches the 4-year-old child of a friend of Roy (Roy built it for her; she is the user) to play the real Medeli MK37 organ
+What it is: a web app (PWA) that teaches a 4-year-old child to play the real Medeli MK37 organ
 (37 mini keys, colour stickers on the white keys). The whole iPad screen looks like the MK37 panel; the game runs in a
 "magic window" in the middle; 37 mini keys at the bottom. Personal use only — no App Store.
 
 ## Live
-- Site: https://roy7534.github.io/mk37-kids/ (GitHub Pages, branch `gh-pages` = contents of `web/`)
-- Repo: github.com/roy7534/mk37-kids (public — required for free Pages; mom's voice clips are public there, user approved 2026-11-23)
-- Deploy (ask the user before pushing anything new that is personal):
+- Site: https://ifatya-cyber.github.io/mk37-kids/ (GitHub Pages, branch `gh-pages` = contents of `web/`)
+- Repo: github.com/ifatya-cyber/mk37-kids (public is required for free Pages, so mom's voice clips are public)
+- Deploy:
   1. bump `CACHE` in `web/sw.js` (currently `mk37kids-v6`) so installed apps pick up the update
   2. commit on `main`, `git push origin main`
-  3. `git subtree split --prefix web --branch gh-pages && git push origin gh-pages` (normal push, no force — force push is blocked)
-  4. wait ~1 min, check the live URL loads (curl a changed file)
-- Local run: `.claude/launch.json` → `piano-web` (python http.server on port 5180, absolute path to `web/`).
-  Browser pane blocks the mic; test input by calling `window.nativeMidi(0x90, note, 90)` in the console.
-  Before testing set `settings.input='midi'` in localStorage `mk37kids-v2` so the app never opens the Mac's mic (user request), and close the tab after.
+  3. `git subtree split --prefix web --branch gh-pages && git push origin gh-pages` (normal push, no force)
+  4. wait ~1 min and check the live URL loads
+- Local run: `python3 -m http.server 5180 --directory web` from the project folder.
+  The desktop browser may block the mic; test input by calling `window.nativeMidi(0x90, note, 90)` in the console.
+  Before testing set `settings.input='midi'` in localStorage `mk37kids-v2` so the app never opens the computer's mic.
+- Saved data (stars, stickers, songs, recordings) is tied to the site address. Parent area → backup saves it to a
+  file and loads it on another device or address.
 
 ## Structure
 - `web/index.html`, `web/css/style.css` — UI (Fredoka font, claymorphism cards inside the organ body)
@@ -49,7 +51,7 @@ What it is: a web app (PWA) that teaches the 4-year-old child of a friend of Roy
 - Note matching is by pitch class (octave-free) unless "strict octave" + MIDI.
 - 20 journey levels (find colour → echo → songs), 3-star scoring, gift on first win + ~35% surprise gifts, daily gift.
 - Volume knob on the panel is real (master volume, saved). Panel SVG has `touch-action: none`; knob drag tracks one pointerId and ends on pointerup OR pointercancel (bug fixed 2026-11-23: a cancelled drag made the next key touch drop volume to 0 and save it). On start, a saved volume < 0.15 resets to 0.8.
-- Song necklace: the bead to play now is big with a white ring and a bouncing arrow above it in the note colour (user request 2026-11-23); played beads fade.
+- Song necklace: the bead to play now is big with a white ring and a bouncing arrow above it in the note colour (owner request 2026-11-23); played beads fade.
 - No emojis anywhere — all art is original SVG. User wants Hebrew UI and Hebrew replies.
 
 ## Target device
@@ -60,12 +62,13 @@ What it is: a web app (PWA) that teaches the 4-year-old child of a friend of Roy
 
 ## Status / next
 - Done: full app on the MK37 design, Hila voice, mom's voice (default) live on the site — 2026-11-23.
+- Backup save/load in the parent area, and the service worker never caches error pages — 2026-12-23.
 - Tested only in the desktop browser (simulated MIDI). NOT yet verified: real iPad, mic recognition with the real organ,
   USB-C cable, Safari home-screen install.
-- Next: user installs on the Android tablet (Chrome → Install app; cable or mic), runs the live hearing test in the parent area and reports
+- Next: the parent installs on the Android tablet (Chrome → Install app; cable or mic), runs the live hearing test in the parent area and reports
   what "תו אחרון שנשמע" shows → tune mic detection (`input.js`: gate, clarity 0.8, 2 stable frames) if needed.
 - Ideas not started: voice cloning via ElevenLabs (needs user's account), native app build with Xcode for MIDI over cable.
 
-## Working with Roy
+## Working with the owner
 - Reply in Hebrew, every line starting with a Hebrew word. Code comments in English. Mobile-first UI.
 - After meaningful work, update this file (`AGENTS.md` is a link to `CLAUDE.md`).
